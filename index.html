@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coding Practice Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="dark">
+
+  <div class="app">
+
+    <!-- ============ TOP NAVIGATION ============ -->
+    <header class="topnav">
+      <div class="topnav-left">
+        <button class="icon-btn sidebar-toggle" id="sidebarToggle" title="Toggle sidebar" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="logo">
+          <svg class="logo-mark" viewBox="0 0 24 24"><path d="M8 4l-6 8 6 8M16 4l6 8-6 8" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="logo-text">Coding Practice</span>
+        </div>
+      </div>
+
+      <div class="topnav-right">
+        <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">
+          <svg id="themeIcon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="main-layout">
+
+      <!-- ============ SIDEBAR ============ -->
+      <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+          <a href="#" class="sidebar-item active" data-tooltip="Problems">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span>Problems</span>
+          </a>
+
+          <div class="sidebar-divider"></div>
+          <p class="sidebar-label">Languages</p>
+
+          <a href="#" class="sidebar-item" data-lang="java" data-tooltip="Java">
+            <svg viewBox="0 0 24 24"><path d="M12 2l9 4.5v11L12 22l-9-4.5v-11L12 2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></svg>
+            <span>Java</span>
+          </a>
+          <a href="#" class="sidebar-item" data-lang="python" data-tooltip="Python">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2"/></svg>
+            <span>Python</span>
+          </a>
+          <a href="#" class="sidebar-item" data-lang="javascript" data-tooltip="JavaScript">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 8v6a2 2 0 1 1-2-2M16 8v5a2 2 0 1 0 2 2" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+            <span>JavaScript</span>
+          </a>
+          <a href="#" class="sidebar-item" data-lang="mysql" data-tooltip="MySQL">
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+            <span>MySQL</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- ============ MAIN CONTENT ============ -->
+      <main class="content">
+
+        <!-- Problem statement card -->
+        <section class="problem-card">
+          <div class="problem-header">
+            <div class="problem-title-group">
+              <h2 class="problem-title">1. Two Sum</h2>
+              <span class="badge badge-easy">Easy</span>
+            </div>
+          </div>
+
+          <p class="problem-desc">
+            Given an array of integers <code>nums</code> and an integer <code>target</code>, return
+            indices of the two numbers such that they add up to <code>target</code>. You may assume
+            that each input has exactly one solution, and you may not use the same element twice.
+          </p>
+
+          <div class="problem-example">
+            <strong>Example:</strong>
+            <pre>Input:  nums = [2, 7, 11, 15], target = 9
+Output: [0, 1]
+Explanation: nums[0] + nums[1] == 9, so return [0, 1].</pre>
+          </div>
+        </section>
+
+        <!-- Language filter -->
+        <div class="language-filter-row">
+          <label for="languageSelect" class="lf-label">Language:</label>
+          <select id="languageSelect" class="language-select">
+            <option value="java">Java</option>
+            <option value="python">Python</option>
+            <option value="javascript" selected>JavaScript</option>
+            <option value="mysql">MySQL</option>
+          </select>
+          <span class="autosave-indicator" id="autosaveIndicator">All changes saved</span>
+        </div>
+
+        <!-- Workspace: editor + output panel -->
+        <div class="workspace" id="workspace">
+
+          <!-- LEFT: Code editor -->
+          <section class="editor-panel" id="editorPanel">
+            <div class="editor-toolbar">
+              <div class="editor-toolbar-left">
+                <span class="editor-dot red"></span>
+                <span class="editor-dot yellow"></span>
+                <span class="editor-dot green"></span>
+                <span class="editor-filename" id="editorFilename">Solution.js</span>
+              </div>
+              <div class="editor-toolbar-right">
+                <button class="tool-btn run-btn" id="runBtn" title="Run Code (Ctrl+Enter)">
+                  <svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8V4z" fill="currentColor"/></svg>
+                  <span>Run</span>
+                </button>
+                <button class="tool-btn" id="clearBtn" title="Clear (Ctrl+L)">
+                  <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6h12z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Clear</span>
+                </button>
+                <button class="tool-btn" id="copyBtn" title="Copy Code (Ctrl+Shift+C)">
+                  <svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+                  <span>Copy</span>
+                </button>
+                <button class="tool-btn" id="downloadBtn" title="Download Code (Ctrl+D)">
+                  <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Download</span>
+                </button>
+                <button class="tool-btn" id="resetBtn" title="Reset to template">
+                  <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Reset</span>
+                </button>
+                <button class="tool-btn icon-only" id="fullscreenBtn" title="Fullscreen editor">
+                  <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m11-5v3a2 2 0 0 1-2 2h-3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="editor-wrapper">
+              <div class="line-numbers" id="lineNumbers">1</div>
+              <textarea id="codeEditor" class="code-editor" spellcheck="false" autocomplete="off" autocorrect="off"></textarea>
+            </div>
+
+            <div class="editor-statusbar">
+              <span id="statLines">Lines: 1</span>
+              <span id="statWords">Words: 0</span>
+              <span id="statChars">Characters: 0</span>
+              <span id="statCursor">Ln 1, Col 1</span>
+              <span id="statLanguage" class="status-lang">JavaScript</span>
+            </div>
+          </section>
+
+          <!-- RESIZER -->
+          <div class="resizer" id="resizer" title="Drag to resize"></div>
+
+          <!-- RIGHT: Output / Analysis panel -->
+          <section class="output-panel" id="outputPanel">
+            <div class="tabs" id="tabs">
+              <button class="tab-btn active" data-tab="output">Output</button>
+              <button class="tab-btn" data-tab="console">Console</button>
+              <button class="tab-btn" data-tab="time">Time Complexity</button>
+              <button class="tab-btn" data-tab="space">Space Complexity</button>
+              <button class="tab-btn" data-tab="analysis">Analysis</button>
+            </div>
+
+            <div class="tab-content">
+
+              <!-- OUTPUT TAB -->
+              <div class="tab-pane active" id="tab-output">
+                <div class="pane-header">
+                  <span>Program Output</span>
+                  <span class="pane-status" id="outputStatus">Idle</span>
+                </div>
+                <div class="output-box" id="outputBox">
+                  <p class="placeholder-text">Click "Run" to execute your code and see the output here.</p>
+                </div>
+              </div>
+
+              <!-- CONSOLE TAB -->
+              <div class="tab-pane" id="tab-console">
+                <div class="pane-header"><span>Console Logs</span></div>
+                <div class="console-box" id="consoleBox">
+                  <p class="placeholder-text">Console output will appear here after running your code.</p>
+                </div>
+              </div>
+
+              <!-- TIME COMPLEXITY TAB -->
+              <div class="tab-pane" id="tab-time">
+                <div class="pane-header"><span>Time Complexity Analysis</span></div>
+                <div class="analysis-box" id="timeBox">
+                  <div class="metric-card">
+                    <span class="metric-label">Estimated Complexity</span>
+                    <span class="metric-value big" id="timeComplexityValue">--</span>
+                  </div>
+                  <div class="reason-card">
+                    <strong>Reason</strong>
+                    <p id="timeComplexityReason">Run your code to generate a complexity estimate.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SPACE COMPLEXITY TAB -->
+              <div class="tab-pane" id="tab-space">
+                <div class="pane-header"><span>Space Complexity Analysis</span></div>
+                <div class="analysis-box" id="spaceBox">
+                  <div class="metric-card">
+                    <span class="metric-label">Space Complexity</span>
+                    <span class="metric-value big" id="spaceComplexityValue">--</span>
+                  </div>
+                  <div class="reason-card">
+                    <strong>Reason</strong>
+                    <p id="spaceComplexityReason">Run your code to generate a complexity estimate.</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ANALYSIS TAB -->
+              <div class="tab-pane" id="tab-analysis">
+                <div class="pane-header"><span>Code Analysis Report</span></div>
+                <div class="analysis-grid" id="analysisGrid">
+                  <div class="metric-card">
+                    <span class="metric-label">Execution Time</span>
+                    <span class="metric-value" id="metricExecTime">--</span>
+                  </div>
+                  <div class="metric-card">
+                    <span class="metric-label">Memory Used</span>
+                    <span class="metric-value" id="metricMemory">--</span>
+                  </div>
+                  <div class="metric-card">
+                    <span class="metric-label">Compilation Status</span>
+                    <span class="metric-value" id="metricStatus">--</span>
+                  </div>
+                  <div class="metric-card">
+                    <span class="metric-label">Code Quality</span>
+                    <span class="metric-value" id="metricQuality">--</span>
+                  </div>
+                  <div class="metric-card warnings-card">
+                    <span class="metric-label">Warnings</span>
+                    <ul class="metric-list" id="metricWarnings"><li>Run code to check for warnings</li></ul>
+                  </div>
+                  <div class="metric-card suggestions-card">
+                    <span class="metric-label">Optimization Suggestions</span>
+                    <ul class="metric-list" id="metricSuggestions"><li>Run code to get suggestions</li></ul>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Fake loading overlay -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p id="loadingText">Compiling and executing...</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
